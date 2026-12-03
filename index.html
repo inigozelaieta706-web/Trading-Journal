@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -125,6 +124,12 @@
                     <span class="eyebrow">EVOLUCIÓN</span>
                     <h2>Resultados mensuales</h2>
                 </div>
+
+                <div class="year-selector chart-year-selector">
+                    <button id="chartPrevYear" type="button" aria-label="Ver año anterior">‹</button>
+                    <span id="chartCurrentYear">2026</span>
+                    <button id="chartNextYear" type="button" aria-label="Ver año siguiente">›</button>
+                </div>
             </div>
 
             <div class="chart-container" id="monthlyChart"></div>
@@ -171,8 +176,6 @@
                             </select>
                         </div>
 
-
-
                         <div class="form-group">
                             <label for="tradeResult">Resultado (€)</label>
                             <input
@@ -211,7 +214,6 @@
                             <th>Fecha</th>
                             <th>Divisa</th>
                             <th>Dirección</th>
-            
                             <th>Resultado</th>
                             <th>Notas</th>
                             <th></th>

@@ -1,4 +1,3 @@
-
 const STORAGE_KEY = "trading_journal_v1";
 
 const monthNames = [
@@ -10,6 +9,7 @@ const monthNames = [
 let trades = loadTrades();
 
 let currentYear = new Date().getFullYear();
+let chartYear = new Date().getFullYear();
 let selectedMonth = new Date().getMonth();
 
 const $ = id => document.getElementById(id);
@@ -93,7 +93,7 @@ function getMonthTrades(month) {
     );
 }
 
-// CAMBIAR DE AÑO
+// CAMBIAR DE AÑO DEL CALENDARIO
 
 $("prevYear").addEventListener("click", () => {
     currentYear--;
@@ -103,6 +103,18 @@ $("prevYear").addEventListener("click", () => {
 $("nextYear").addEventListener("click", () => {
     currentYear++;
     render();
+});
+
+// CAMBIAR EL AÑO DEL GRÁFICO MENSUAL
+
+$("chartPrevYear").addEventListener("click", () => {
+    chartYear--;
+    renderChart();
+});
+
+$("chartNextYear").addEventListener("click", () => {
+    chartYear++;
+    renderChart();
 });
 
 // CALENDARIO ANUAL
@@ -217,16 +229,28 @@ function renderStatistics() {
     $("bestTrade").className = getClass(best);
 }
 
-// GRÁFICO MENSUAL
+// GRÁFICO MENSUAL CON HISTORIAL DE AÑOS
 
 function renderChart() {
 
+    $("chartCurrentYear").textContent = chartYear;
+
+    // Obtener operaciones únicamente del año seleccionado
+    const yearTrades = trades.filter(trade =>
+        Number(trade.date.slice(0, 4)) === chartYear
+    );
+
+    // Calcular resultados de enero a diciembre
     const monthlyResults = monthNames.map((_, index) => {
 
-        return getMonthTrades(index).reduce(
-            (sum, trade) => sum + Number(trade.result),
-            0
-        );
+        return yearTrades
+            .filter(trade =>
+                Number(trade.date.slice(5, 7)) === index + 1
+            )
+            .reduce(
+                (sum, trade) => sum + Number(trade.result),
+                0
+            );
 
     });
 
