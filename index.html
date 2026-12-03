@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h1>TRADING JOURNAL</h1>
+                <span>Tu historial de operaciones</span>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <button class="btn-secondary" onclick="exportData()">
+                ↓ Exportar datos
+            </button>
+            <label class="btn-secondary import-btn">
+                ↑ Importar datos
+                <input type="file" id="importFile" accept=".json" hidden>
+            </label>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">PANEL DE CONTROL</span>
+                <h2>Tu rendimiento de trading</h2>
+                <p>Registra, analiza y controla tus operaciones.</p>
+            </div>
+        </section>
+
+        <section class="year-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">HISTORIAL</span>
+                    <h2>Calendario anual</h2>
+                </div>
+
+                <div class="year-selector">
+                    <button id="prevYear">‹</button>
+                    <span id="currentYear">2026</span>
+                    <button id="nextYear">›</button>
+                </div>
+            </div>
+
+            <div class="months-grid" id="monthsGrid"></div>
+        </section>
+
+        <section class="statistics">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ANÁLISIS</span>
+                    <h2>Estadísticas del año</h2>
+                </div>
+                <span class="year-label" id="statsYear"></span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Balance neto</span>
+                    <h3 id="netProfit">0,00 €</h3>
+                    <small>Ganancias - pérdidas</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Operaciones totales</span>
+                    <h3 id="totalTrades">0</h3>
+                    <small>Trades registrados</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Operaciones ganadoras</span>
+                    <h3 id="winningTrades">0</h3>
+                    <small id="winningPercentage">0% de acierto</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Operaciones perdedoras</span>
+                    <h3 id="losingTrades">0</h3>
+                    <small>Trades negativos</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Ganancias brutas</span>
+                    <h3 id="grossProfit">0,00 €</h3>
+                    <small>Total positivo</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pérdidas brutas</span>
+                    <h3 id="grossLoss">0,00 €</h3>
+                    <small>Total negativo</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Media por operación</span>
+                    <h3 id="averageTrade">0,00 €</h3>
+                    <small>Balance / operaciones</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Mejor operación</span>
+                    <h3 id="bestTrade">0,00 €</h3>
+                    <small>Mayor beneficio</small>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">EVOLUCIÓN</span>
+                    <h2>Resultados mensuales</h2>
+                </div>
+            </div>
+
+            <div class="chart-container" id="monthlyChart"></div>
+        </section>
+
+        <section class="trades-section" id="tradesSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">REGISTRO DE OPERACIONES</span>
+                    <h2 id="selectedMonthTitle">Selecciona un mes</h2>
+                </div>
+                <span class="trade-counter" id="tradeCounter">0 operaciones</span>
+            </div>
+
+            <div class="trade-form-card" id="tradeFormCard">
+
+                <h3>Nueva operación</h3>
+
+                <form id="tradeForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="tradeDate">Fecha</label>
+                            <input type="date" id="tradeDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tradePair">Divisa / Par</label>
+                            <input
+                                type="text"
+                                id="tradePair"
+                                placeholder="Ej. EURUSD, CADJPY..."
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tradeDirection">Dirección</label>
+                            <select id="tradeDirection" required>
+                                <option value="BUY">BUY / Compra</option>
+                                <option value="SELL">SELL / Venta</option>
+                            </select>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label for="tradeResult">Resultado (€)</label>
+                            <input
+                                type="number"
+                                id="tradeResult"
+                                placeholder="Ej. 150 o -50"
+                                step="0.01"
+                                required
+                            >
+                            <small>Positivo = ganancia. Negativo = pérdida.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tradeNotes">Notas (opcional)</label>
+                            <input
+                                type="text"
+                                id="tradeNotes"
+                                placeholder="Estrategia, motivo, observaciones..."
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        + Guardar operación
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Divisa</th>
+                            <th>Dirección</th>
+            
+                            <th>Resultado</th>
+                            <th>Notas</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tradesTable">
+                    </tbody>
+                </table>
+
+                <div id="emptyMessage" class="empty-message">
+                    <div class="empty-icon">↗</div>
+                    <h3>Sin operaciones todavía</h3>
+                    <p>Selecciona un mes y registra tu primer trade.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            TRADING JOURNAL · Tus operaciones, tus estadísticas.
+        </footer>
+
+    </main>
+
+</body>
+</html>
